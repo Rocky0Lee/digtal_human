@@ -1,0 +1,50 @@
+根据 ID 编辑记录
+修改指定 ID 的问答记录，至少需要提供 question 或 answer 中的一个。
+---
+tags:
+  - 对话管理
+parameters:
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: integer
+          description: 记录 ID
+          example: 1
+        question:
+          type: string
+          description: 新的问题内容（可选）
+          example: 更新后的问题
+        answer:
+          type: string
+          description: 新的答案内容（可选）
+          example: 更新后的答案
+responses:
+  200:
+    description: 修改成功
+    schema:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: 修改成功
+  400:
+    description: 参数错误
+    schema:
+      $ref: '#/definitions/ErrorResponse'
+  404:
+    description: 记录不存在
+    schema:
+      $ref: '#/definitions/ErrorResponse'
+  500:
+    description: 服务器错误
+    schema:
+      $ref: '#/definitions/ErrorResponse'

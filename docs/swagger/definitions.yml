@@ -1,0 +1,36 @@
+# 公共模型定义，在各接口 YAML 中通过 $ref 引用
+definitions:
+  ErrorResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+        example: 400
+      message:
+        type: string
+        example: 错误信息
+
+  ConversationItem:
+    type: object
+    properties:
+      id:
+        type: integer
+        example: 1
+      question:
+        type: string
+        example: 你好
+      answer:
+        type: string
+        example: 你好！有什么可以帮助你的？
+      file_name:
+        type: string
+        example: questions.json
+      file_type:
+        type: integer
+        example: 0
+      delete_flag:
+        type: integer
+        example: 0
+      created_at:
+        type: string
+        example: "2025-01-01 12:00:00"

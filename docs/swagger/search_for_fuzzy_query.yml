@@ -1,0 +1,64 @@
+模糊查询对话记录
+根据关键词对 question 字段进行模糊搜索，仅返回未删除的记录。
+---
+tags:
+  - 对话管理
+parameters:
+  - name: body
+    in: body
+    required: true
+    schema:
+      type: object
+      required:
+        - keyword
+      properties:
+        keyword:
+          type: string
+          description: 搜索关键词
+          example: 数字人
+responses:
+  200:
+    description: 查询成功
+    schema:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: 查询成功
+        data:
+          type: object
+          properties:
+            total:
+              type: integer
+              description: 匹配到的记录总数
+              example: 2
+            conversation_data:
+              type: array
+              items:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  question:
+                    type: string
+                  answer:
+                    type: string
+                  file_name:
+                    type: string
+                  file_type:
+                    type: integer
+                  delete_flag:
+                    type: integer
+                  created_at:
+                    type: string
+  400:
+    description: 参数错误
+    schema:
+      $ref: '#/definitions/ErrorResponse'
+  500:
+    description: 服务器错误
+    schema:
+      $ref: '#/definitions/ErrorResponse'

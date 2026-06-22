@@ -1,0 +1,31 @@
+获取所有问答对话
+查询所有未被删除的问答对话记录，按 id 降序排列。
+---
+tags:
+  - 对话管理
+responses:
+  200:
+    description: 查询成功
+    schema:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: 查询成功
+        data:
+          type: object
+          properties:
+            total:
+              type: integer
+              example: 50
+            conversation_data:
+              type: array
+              items:
+                $ref: '#/definitions/ConversationItem'
+  500:
+    description: 服务器错误
+    schema:
+      $ref: '#/definitions/ErrorResponse'

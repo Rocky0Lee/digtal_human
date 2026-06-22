@@ -1,0 +1,53 @@
+上传问答文件
+上传包含问答对的文件，支持 JSON 和 Excel 格式。
+- file_type=0: JSON 格式
+- file_type=1: Excel 格式
+---
+tags:
+  - 对话管理
+parameters:
+  - name: file_type
+    in: path
+    type: integer
+    required: true
+    description: "文件类型：0=JSON, 1=Excel"
+    enum: [0, 1]
+  - name: file_content
+    in: formData
+    type: file
+    required: true
+    description: 上传的文件
+consumes:
+  - multipart/form-data
+responses:
+  200:
+    description: 上传成功
+    schema:
+      type: object
+      properties:
+        code:
+          type: integer
+          example: 200
+        message:
+          type: string
+          example: 上传成功
+        data:
+          type: object
+          properties:
+            count:
+              type: integer
+              example: 10
+            file_name:
+              type: string
+              example: questions.json
+            file_type:
+              type: integer
+              example: 0
+  400:
+    description: 参数错误
+    schema:
+      $ref: '#/definitions/ErrorResponse'
+  500:
+    description: 服务器错误
+    schema:
+      $ref: '#/definitions/ErrorResponse'
