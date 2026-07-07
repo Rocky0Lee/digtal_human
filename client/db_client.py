@@ -5,12 +5,24 @@ from flask_sqlalchemy import SQLAlchemy
 
 
 def _get_db_path():
-    """获取数据库文件路径，优先放在 exe 同目录，开发时放在项目根目录"""
+    """
+    获取数据库文件路径
+    优先级：exe 同目录（外部可写） > _MEIPASS（内置） > 项目根目录（开发）
+    """
     if getattr(sys, 'frozen', False):
-        base_dir = Path(sys.executable).parent
+        # 打包模式：优先使用 exe 同目录的外部 data.db（可写）
+        external_db = Path(sys.executable).parent / "data.db"
+        if external_db.exists():
+            return str(external_db)
+        # 否则使用打包内置的 data.db（只读副本）
+        builtin_db = Path(sys._MEIPASS) / "data.db"
+        if builtin_db.exists():
+            return str(builtin_db)
+        # 都没有则回退到外部路径（会自动创建新库）
+        return str(external_db)
     else:
-        base_dir = Path(__file__).parent.parent
-    return str(base_dir / "data.db")
+        # 开发模式
+        return str(Path(__file__).parent.parent / "data.db")
 
 
 # 先创建 db 实例（不绑定 app）

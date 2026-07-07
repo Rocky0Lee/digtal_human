@@ -57,8 +57,8 @@ def parse_excel_file(file_stream):
 
     headers = [cell.value for cell in next(ws.iter_rows(min_row=1, max_row=1))]
     try:
-        q_idx = headers.index('question')
-        a_idx = headers.index('answer')
+        q_idx = headers.index('问题')
+        a_idx = headers.index('答案')
     except ValueError:
         wb.close()
         raise ValueError('Excel 表头必须包含 question 和 answer')

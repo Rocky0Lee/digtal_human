@@ -5,3 +5,4 @@ openpyxl>=3.0
 Flask-SQLAlchemy>=2.5
 PyYAML>=5.0
 pyinstaller>=5.0
+pymysql>=1.0

@@ -1,12 +1,19 @@
 # -*- mode: python ; coding: utf-8 -*-
+from PyInstaller.utils.hooks import collect_all
+
+datas = [('D:\\Developement\\digtal_human\\data.db', '.'), ('docs', 'docs'), ('templates', 'templates'), ('static', 'static'), ('D:\\Developement\\digtal_human\\.venv\\Lib\\site-packages\\flasgger\\ui3\\templates', 'ui3/templates'), ('D:\\Developement\\digtal_human\\.venv\\Lib\\site-packages\\flasgger\\ui3\\static', 'ui3/static')]
+binaries = []
+hiddenimports = ['flasgger', 'flasgger.ui3', 'flasgger.ui3.templates', 'mimetypes', 'yaml', 'openpyxl', 'flask_sqlalchemy', 'sqlalchemy.sql.default_comparator']
+tmp_ret = collect_all('flasgger')
+datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 
 
 a = Analysis(
-    ['run.py'],
+    ['D:\\Developement\\digtal_human\\run.py'],
     pathex=[],
-    binaries=[],
-    datas=[('docs', 'docs'), ('templates', 'templates'), ('static', 'static')],
-    hiddenimports=['flasgger', 'flasgger.ui3', 'flasgger.ui3.templates', 'mimetypes', 'yaml', 'openpyxl', 'flask_sqlalchemy', 'sqlalchemy.sql.default_comparator'],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=hiddenimports,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],
